@@ -1,0 +1,21 @@
+<div class="game-container">
+  <h1>Tic Tac Toe</h1>
+  
+  <div class="status">
+    @if (winner) {
+      <h2 class="winner">Winner: {{ winner }}!</h2>
+    } @else {
+      <h2>Current Player: {{ player }}</h2>
+    }
+  </div>
+
+  <div class="board">
+    @for (cell of board; track $index) {
+      <button class="cell" (click)="makeMove($index)">
+        {{ cell }}
+      </button>
+    }
+  </div>
+
+  <button class="reset-btn" (click)="reset()">Restart Game</button>
+</div>
